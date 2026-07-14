@@ -1,0 +1,109 @@
+<mxfile host="app.diagrams.net" version="24.7.7">
+  <diagram name="System architecture" id="arch-1">
+    <mxGraphModel dx="900" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="ALU Connect - layered architecture" style="text;html=1;align=left;fontSize=16;fontStyle=1;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="30" y="8" width="500" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="band1" value="Presentation  ·  Flutter widgets" style="rounded=1;arcSize=4;html=1;fillColor=#F6F6FB;strokeColor=#D9D9E6;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontStyle=1;fontSize=13;fontColor=#4A4A5A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="40" width="840" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p_router" value="&lt;b&gt;GoRouter&lt;/b&gt;&lt;br&gt;auth redirect" style="rounded=1;arcSize=14;html=1;fillColor=#EDE8FF;strokeColor=#6C4DFF;fontSize=12;fontColor=#3D2E99;" vertex="1" parent="1">
+          <mxGeometry x="50" y="74" width="180" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p_shell" value="&lt;b&gt;AppShell&lt;/b&gt;&lt;br&gt;role-based bottom nav" style="rounded=1;arcSize=14;html=1;fillColor=#EDE8FF;strokeColor=#6C4DFF;fontSize=12;fontColor=#3D2E99;" vertex="1" parent="1">
+          <mxGeometry x="250" y="74" width="220" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p_auth" value="&lt;b&gt;Auth&lt;/b&gt;&lt;br&gt;Welcome, Login, Signup" style="rounded=1;arcSize=14;html=1;fillColor=#FFFFFF;strokeColor=#D9D9E3;fontSize=11;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="50" y="124" width="175" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="p_student" value="&lt;b&gt;Student&lt;/b&gt;&lt;br&gt;Home, Explore, Detail,&lt;br&gt;Applications, Saved, Profile" style="rounded=1;arcSize=14;html=1;fillColor=#FFFFFF;strokeColor=#D9D9E3;fontSize=11;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="235" y="124" width="245" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="p_startup" value="&lt;b&gt;Startup&lt;/b&gt;&lt;br&gt;Dashboard, Org form,&lt;br&gt;Post form, Applicants" style="rounded=1;arcSize=14;html=1;fillColor=#FFFFFF;strokeColor=#D9D9E3;fontSize=11;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="490" y="124" width="215" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="p_admin" value="&lt;b&gt;Admin&lt;/b&gt;&lt;br&gt;Verification queue" style="rounded=1;arcSize=14;html=1;fillColor=#FFFFFF;strokeColor=#D9D9E3;fontSize=11;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="715" y="124" width="135" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="band2" value="State management  ·  Riverpod" style="rounded=1;arcSize=4;html=1;fillColor=#F6F6FB;strokeColor=#D9D9E6;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontStyle=1;fontSize=13;fontColor=#4A4A5A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="215" width="840" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="s_session" value="&lt;b&gt;Session&lt;/b&gt;&lt;br&gt;currentUserProvider,&lt;br&gt;myOrganizationProvider" style="rounded=1;arcSize=14;html=1;fillColor=#FFFFFF;strokeColor=#D9D9E3;fontSize=11;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="45" y="256" width="195" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="s_streams" value="&lt;b&gt;Data StreamProviders&lt;/b&gt;&lt;br&gt;opportunities, applications,&lt;br&gt;notifications, pending orgs" style="rounded=1;arcSize=14;html=1;fillColor=#EDE8FF;strokeColor=#6C4DFF;fontSize=11;fontColor=#3D2E99;" vertex="1" parent="1">
+          <mxGeometry x="250" y="256" width="255" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="s_ctrl" value="&lt;b&gt;Controllers&lt;/b&gt;&lt;br&gt;AuthController,&lt;br&gt;ApplyController" style="rounded=1;arcSize=14;html=1;fillColor=#FFFFFF;strokeColor=#D9D9E3;fontSize=11;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="515" y="256" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="s_ui" value="&lt;b&gt;UI providers&lt;/b&gt;&lt;br&gt;shellIndex,&lt;br&gt;exploreCategory" style="rounded=1;arcSize=14;html=1;fillColor=#FFFFFF;strokeColor=#D9D9E3;fontSize=11;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="695" y="256" width="155" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="band3" value="Repositories  ·  typed API over Firebase" style="rounded=1;arcSize=4;html=1;fillColor=#F6F6FB;strokeColor=#D9D9E6;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontStyle=1;fontSize=13;fontColor=#4A4A5A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="385" width="840" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="r_auth" value="Auth" style="rounded=1;arcSize=16;html=1;fillColor=#FFFFFF;strokeColor=#D9D9E3;fontSize=11;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="45" y="428" width="104" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="r_user" value="User" style="rounded=1;arcSize=16;html=1;fillColor=#FFFFFF;strokeColor=#D9D9E3;fontSize=11;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="159" y="428" width="104" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="r_org" value="Organization" style="rounded=1;arcSize=16;html=1;fillColor=#FFFFFF;strokeColor=#D9D9E3;fontSize=11;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="273" y="428" width="104" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="r_opp" value="Opportunity" style="rounded=1;arcSize=16;html=1;fillColor=#EDE8FF;strokeColor=#6C4DFF;fontSize=11;fontColor=#3D2E99;" vertex="1" parent="1">
+          <mxGeometry x="387" y="428" width="104" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="r_app" value="Application" style="rounded=1;arcSize=16;html=1;fillColor=#FFFFFF;strokeColor=#D9D9E3;fontSize=11;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="501" y="428" width="104" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="r_notif" value="Notification" style="rounded=1;arcSize=16;html=1;fillColor=#FFFFFF;strokeColor=#D9D9E3;fontSize=11;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="615" y="428" width="104" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="r_store" value="Storage" style="rounded=1;arcSize=16;html=1;fillColor=#FFFFFF;strokeColor=#D9D9E3;fontSize=11;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="729" y="428" width="104" height="44" as="geometry" />
+        </mxCell>
+
+        <mxCell id="band4" value="Firebase  ·  backend" style="rounded=1;arcSize=4;html=1;fillColor=#FFFBF3;strokeColor=#EAD6B0;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fontStyle=1;fontSize=13;fontColor=#8A5A12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="515" width="840" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="f_auth" value="&lt;b&gt;Firebase Authentication&lt;/b&gt;&lt;br&gt;Email / password" style="rounded=1;arcSize=14;html=1;fillColor=#FFF3E2;strokeColor=#EFA43B;fontSize=11;fontColor=#8A5A12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="565" width="200" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="f_store" value="&lt;b&gt;Cloud Storage&lt;/b&gt;&lt;br&gt;avatars,&lt;br&gt;org logos" style="rounded=1;arcSize=14;html=1;fillColor=#FFF3E2;strokeColor=#EFA43B;fontSize=11;fontColor=#8A5A12;" vertex="1" parent="1">
+          <mxGeometry x="650" y="565" width="200" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="f_fs" value="&lt;b&gt;Cloud Firestore&lt;/b&gt;&lt;br&gt;&lt;br&gt;users&lt;br&gt;organizations&lt;br&gt;opportunities&lt;br&gt;applications&lt;br&gt;notifications" style="rounded=1;arcSize=10;html=1;fillColor=#FFF3E2;strokeColor=#EFA43B;fontSize=11;fontColor=#8A5A12;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="290" y="545" width="320" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_ui_state" value="ref.watch / ref.read" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#9A9AAC;fontSize=11;fontColor=#6E6E80;" edge="1" parent="1" source="p_student" target="s_streams">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_auth_ctrl" value="ref.read" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#9A9AAC;fontSize=11;fontColor=#6E6E80;" edge="1" parent="1" source="p_auth" target="s_ctrl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_state_repo" value="call" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#9A9AAC;fontSize=11;fontColor=#6E6E80;" edge="1" parent="1" source="s_streams" target="r_opp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_repo_fs" value="read / write" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#9A9AAC;fontSize=11;fontColor=#6E6E80;" edge="1" parent="1" source="r_opp" target="f_fs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_realtime" value="onSnapshot (real-time)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=block;strokeColor=#22A45D;fontSize=11;fontColor=#1F7A46;exitX=1;exitY=0.2;entryX=1;entryY=1;" edge="1" parent="1" source="f_fs" target="s_streams">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rebuild" value="auto rebuild" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=block;strokeColor=#22A45D;fontSize=11;fontColor=#1F7A46;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="s_streams" target="p_student">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

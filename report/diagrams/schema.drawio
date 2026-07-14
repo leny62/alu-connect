@@ -1,0 +1,59 @@
+<mxfile host="app.diagrams.net" version="24.7.7">
+  <diagram name="Firestore schema" id="schema-1">
+    <mxGraphModel dx="900" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Firestore collections and relationships" style="text;html=1;align=left;fontSize=16;fontStyle=1;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="30" y="10" width="520" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Arrows point from a field that stores an id to the document it refers to. Ids are string keys, not enforced foreign keys." style="text;html=1;align=left;fontSize=11;fontColor=#6E6E80;" vertex="1" parent="1">
+          <mxGeometry x="30" y="34" width="620" height="18" as="geometry" />
+        </mxCell>
+
+        <mxCell id="users" value="&lt;b&gt;users/{uid}&lt;/b&gt;&lt;br&gt;&lt;br&gt;name, email&lt;br&gt;role (student / founder / admin)&lt;br&gt;photoUrl, headline, bio, campus&lt;br&gt;skills[], interests[]&lt;br&gt;savedOpportunityIds[]&lt;br&gt;createdAt" style="rounded=1;arcSize=8;html=1;fillColor=#EDE8FF;strokeColor=#6C4DFF;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fontSize=12;fontColor=#3D2E99;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="250" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="orgs" value="&lt;b&gt;organizations/{orgId}&lt;/b&gt;&lt;br&gt;&lt;br&gt;ownerUid&lt;br&gt;name, tagline, description&lt;br&gt;logoUrl, website&lt;br&gt;aluAffiliation&lt;br&gt;verificationStatus&lt;br&gt;(pending / verified / rejected)&lt;br&gt;verificationNote, createdAt" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#D9D9E3;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fontSize=12;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="580" y="80" width="270" height="180" as="geometry" />
+        </mxCell>
+
+        <mxCell id="opps" value="&lt;b&gt;opportunities/{oppId}&lt;/b&gt;&lt;br&gt;&lt;br&gt;orgId, orgName, orgLogoUrl&lt;br&gt;postedBy&lt;br&gt;title, category, description&lt;br&gt;commitment, locationType&lt;br&gt;skillsRequired[], tags[]&lt;br&gt;status (open / closed)&lt;br&gt;applicantCount&lt;br&gt;searchIndex[], createdAt, updatedAt" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#D9D9E3;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fontSize=12;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="315" y="300" width="270" height="200" as="geometry" />
+        </mxCell>
+
+        <mxCell id="apps" value="&lt;b&gt;applications/{appId}&lt;/b&gt;&lt;br&gt;&lt;br&gt;opportunityId, opportunityTitle&lt;br&gt;orgId, orgName, orgLogoUrl&lt;br&gt;studentUid, studentName&lt;br&gt;studentPhotoUrl&lt;br&gt;coverNote&lt;br&gt;status (applied / underReview /&lt;br&gt;interview / shortlisted /&lt;br&gt;accepted / rejected)&lt;br&gt;createdAt, updatedAt" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#D9D9E3;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fontSize=12;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="40" y="470" width="270" height="210" as="geometry" />
+        </mxCell>
+
+        <mxCell id="notifs" value="&lt;b&gt;notifications/{nid}&lt;/b&gt;&lt;br&gt;&lt;br&gt;recipientUid&lt;br&gt;title, body&lt;br&gt;applicationId&lt;br&gt;opportunityId&lt;br&gt;read&lt;br&gt;createdAt" style="rounded=1;arcSize=8;html=1;fillColor=#FFFFFF;strokeColor=#D9D9E3;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;fontSize=12;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="600" y="470" width="250" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_org_owner" value="ownerUid" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;strokeColor=#6C4DFF;fontSize=11;fontColor=#3D2E99;" edge="1" parent="1" source="orgs" target="users">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_opp_org" value="orgId" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;strokeColor=#9A9AAC;fontSize=11;fontColor=#6E6E80;" edge="1" parent="1" source="opps" target="orgs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_opp_user" value="postedBy" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;strokeColor=#9A9AAC;fontSize=11;fontColor=#6E6E80;" edge="1" parent="1" source="opps" target="users">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_app_opp" value="opportunityId" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;strokeColor=#9A9AAC;fontSize=11;fontColor=#6E6E80;" edge="1" parent="1" source="apps" target="opps">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_app_user" value="studentUid" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;strokeColor=#9A9AAC;fontSize=11;fontColor=#6E6E80;exitX=0.5;exitY=0;entryX=0;entryY=1;" edge="1" parent="1" source="apps" target="users">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_notif_user" value="recipientUid" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;strokeColor=#9A9AAC;fontSize=11;fontColor=#6E6E80;" edge="1" parent="1" source="notifs" target="users">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_notif_app" value="applicationId" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;strokeColor=#9A9AAC;fontSize=11;fontColor=#6E6E80;" edge="1" parent="1" source="notifs" target="apps">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

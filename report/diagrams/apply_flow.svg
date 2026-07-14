@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="580" viewBox="0 0 900 580" font-family="Helvetica, Arial, sans-serif">
+  <rect x="0" y="0" width="900" height="580" fill="#FFFFFF"/>
+  <text x="30" y="26" font-size="17" font-weight="bold" fill="#171725">Apply and track - how one state change moves across the app</text>
+
+  <!-- lanes -->
+  <rect x="30" y="46" width="840" height="150" rx="6" fill="#F6F6FB" stroke="#D9D9E6"/>
+  <text x="44" y="66" font-size="13" font-weight="bold" fill="#4A4A5A">Student</text>
+  <rect x="30" y="210" width="840" height="120" rx="6" fill="#F6F6FB" stroke="#D9D9E6"/>
+  <text x="44" y="230" font-size="13" font-weight="bold" fill="#4A4A5A">Startup</text>
+  <rect x="30" y="344" width="840" height="140" rx="6" fill="#FFFBF3" stroke="#EAD6B0"/>
+  <text x="44" y="364" font-size="13" font-weight="bold" fill="#8A5A12">Firebase</text>
+
+  <!-- arrows (behind boxes) -->
+  <line x1="234" y1="107" x2="286" y2="107" stroke="#9A9AAC" stroke-width="1.4"/>
+  <polygon points="280,103 280,111 288,107" fill="#9A9AAC"/>
+  <text x="240" y="100" font-size="10.5" fill="#6E6E80">tap</text>
+
+  <line x1="372" y1="134" x2="392" y2="404" stroke="#9A9AAC" stroke-width="1.4"/>
+  <polygon points="387,398 397,398 392,406" fill="#9A9AAC"/>
+  <text x="398" y="290" font-size="10.5" fill="#6E6E80">write (create)</text>
+
+  <line x1="470" y1="255" x2="514" y2="255" stroke="#9A9AAC" stroke-width="1.4"/>
+  <polygon points="508,251 508,259 516,255" fill="#9A9AAC"/>
+  <text x="474" y="248" font-size="10.5" fill="#6E6E80">review</text>
+
+  <line x1="615" y1="280" x2="660" y2="404" stroke="#9A9AAC" stroke-width="1.4"/>
+  <polygon points="655,398 665,398 660,406" fill="#9A9AAC"/>
+  <text x="666" y="350" font-size="10.5" fill="#6E6E80">write (update)</text>
+
+  <line x1="512" y1="404" x2="648" y2="140" stroke="#22A45D" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <polygon points="643,150 652,145 649,138" fill="#22A45D"/>
+  <text x="520" y="300" font-size="10.5" fill="#1F7A46">onSnapshot rebuild</text>
+
+  <line x1="700" y1="404" x2="742" y2="140" stroke="#22A45D" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <polygon points="737,150 746,145 743,138" fill="#22A45D"/>
+  <text x="712" y="250" font-size="10.5" fill="#1F7A46">status + bell</text>
+
+  <line x1="392" y1="404" x2="374" y2="292" stroke="#22A45D" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <polygon points="369,299 379,297 375,290" fill="#22A45D"/>
+  <text x="300" y="360" font-size="10.5" fill="#1F7A46">list updates live</text>
+
+  <!-- student boxes -->
+  <rect x="60" y="82" width="174" height="52" rx="10" fill="#EDE8FF" stroke="#6C4DFF"/>
+  <text x="147" y="104" font-size="11.5" font-weight="bold" fill="#3D2E99" text-anchor="middle">Taps Apply Now</text>
+  <text x="147" y="121" font-size="10.5" fill="#3D2E99" text-anchor="middle">on Opportunity detail</text>
+  <rect x="286" y="82" width="180" height="52" rx="10" fill="#FFFFFF" stroke="#D9D9E3"/>
+  <text x="376" y="101" font-size="11.5" font-weight="bold" fill="#171725" text-anchor="middle">ApplyController</text>
+  <text x="376" y="116" font-size="10" fill="#171725" text-anchor="middle">checks duplicate,</text>
+  <text x="376" y="128" font-size="10" fill="#171725" text-anchor="middle">creates application</text>
+  <rect x="636" y="82" width="188" height="52" rx="10" fill="#EDE8FF" stroke="#6C4DFF"/>
+  <text x="730" y="101" font-size="11.5" font-weight="bold" fill="#3D2E99" text-anchor="middle">Applications screen</text>
+  <text x="730" y="116" font-size="10" fill="#3D2E99" text-anchor="middle">shows new card,</text>
+  <text x="730" y="128" font-size="10" fill="#3D2E99" text-anchor="middle">status = Applied</text>
+
+  <!-- startup boxes -->
+  <rect x="286" y="230" width="184" height="50" rx="10" fill="#FFFFFF" stroke="#D9D9E3"/>
+  <text x="378" y="251" font-size="11.5" font-weight="bold" fill="#171725" text-anchor="middle">Opens Applicants</text>
+  <text x="378" y="267" font-size="10.5" fill="#171725" text-anchor="middle">(live list)</text>
+  <rect x="514" y="230" width="200" height="50" rx="10" fill="#FFFFFF" stroke="#D9D9E3"/>
+  <text x="614" y="251" font-size="11.5" font-weight="bold" fill="#171725" text-anchor="middle">Sets Shortlisted</text>
+  <text x="614" y="267" font-size="10.5" fill="#171725" text-anchor="middle">+ writes a notification</text>
+
+  <!-- firebase boxes -->
+  <rect x="280" y="404" width="230" height="54" rx="10" fill="#FFF3E2" stroke="#EFA43B"/>
+  <text x="395" y="425" font-size="11" font-weight="bold" fill="#8A5A12" text-anchor="middle">applications doc created</text>
+  <text x="395" y="442" font-size="10.5" fill="#8A5A12" text-anchor="middle">opportunities.applicantCount +1</text>
+  <rect x="545" y="404" width="230" height="54" rx="10" fill="#FFF3E2" stroke="#EFA43B"/>
+  <text x="660" y="425" font-size="11" font-weight="bold" fill="#8A5A12" text-anchor="middle">applications doc updated</text>
+  <text x="660" y="442" font-size="10.5" fill="#8A5A12" text-anchor="middle">notifications doc created</text>
+</svg>

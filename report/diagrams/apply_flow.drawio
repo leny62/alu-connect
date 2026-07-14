@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net" version="24.7.7">
+  <diagram name="Apply and track" id="flow-1">
+    <mxGraphModel dx="900" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="Apply and track - how a state change moves across the app" style="text;html=1;align=left;fontSize=16;fontStyle=1;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="30" y="10" width="620" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="laneS" value="Student" style="swimlane;html=1;startSize=26;horizontal=1;fillColor=#F6F6FB;strokeColor=#D9D9E6;fontStyle=1;fontColor=#4A4A5A;fontSize=12;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="30" y="50" width="840" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="laneF" value="Startup" style="swimlane;html=1;startSize=26;horizontal=1;fillColor=#F6F6FB;strokeColor=#D9D9E6;fontStyle=1;fontColor=#4A4A5A;fontSize=12;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="30" y="250" width="840" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="laneB" value="Firebase" style="swimlane;html=1;startSize=26;horizontal=1;fillColor=#FFFBF3;strokeColor=#EAD6B0;fontStyle=1;fontColor=#8A5A12;fontSize=12;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="30" y="410" width="840" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1" value="Taps &lt;b&gt;Apply Now&lt;/b&gt;&lt;br&gt;on Opportunity detail" style="rounded=1;arcSize=14;html=1;fillColor=#EDE8FF;strokeColor=#6C4DFF;fontSize=11;fontColor=#3D2E99;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="170" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="&lt;b&gt;ApplyController&lt;/b&gt;&lt;br&gt;checks duplicate,&lt;br&gt;creates application" style="rounded=1;arcSize=14;html=1;fillColor=#FFFFFF;strokeColor=#D9D9E3;fontSize=11;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="280" y="100" width="180" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="&lt;b&gt;Applications&lt;/b&gt; screen&lt;br&gt;shows the new card,&lt;br&gt;status = Applied" style="rounded=1;arcSize=14;html=1;fillColor=#EDE8FF;strokeColor=#6C4DFF;fontSize=11;fontColor=#3D2E99;" vertex="1" parent="1">
+          <mxGeometry x="640" y="100" width="180" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="f1" value="Opens &lt;b&gt;Applicants&lt;/b&gt;&lt;br&gt;(live list)" style="rounded=1;arcSize=14;html=1;fillColor=#FFFFFF;strokeColor=#D9D9E3;fontSize=11;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="280" y="290" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" value="Sets status to &lt;b&gt;Shortlisted&lt;/b&gt;&lt;br&gt;+ writes a notification" style="rounded=1;arcSize=14;html=1;fillColor=#FFFFFF;strokeColor=#D9D9E3;fontSize=11;fontColor=#171725;" vertex="1" parent="1">
+          <mxGeometry x="500" y="290" width="200" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="b1" value="&lt;b&gt;applications&lt;/b&gt; doc created&lt;br&gt;opportunities.applicantCount +1" style="rounded=1;arcSize=14;html=1;fillColor=#FFF3E2;strokeColor=#EFA43B;fontSize=11;fontColor=#8A5A12;" vertex="1" parent="1">
+          <mxGeometry x="280" y="450" width="220" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="&lt;b&gt;applications&lt;/b&gt; doc updated&lt;br&gt;&lt;b&gt;notifications&lt;/b&gt; doc created" style="rounded=1;arcSize=14;html=1;fillColor=#FFF3E2;strokeColor=#EFA43B;fontSize=11;fontColor=#8A5A12;" vertex="1" parent="1">
+          <mxGeometry x="540" y="450" width="220" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fe1" value="tap" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#9A9AAC;fontSize=10;fontColor=#6E6E80;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fe2" value="write" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#9A9AAC;fontSize=10;fontColor=#6E6E80;" edge="1" parent="1" source="s2" target="b1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fe3" value="onSnapshot rebuild" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=block;strokeColor=#22A45D;fontSize=10;fontColor=#1F7A46;" edge="1" parent="1" source="b1" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fe4" value="review" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#9A9AAC;fontSize=10;fontColor=#6E6E80;" edge="1" parent="1" source="f1" target="f2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fe5" value="write" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#9A9AAC;fontSize=10;fontColor=#6E6E80;" edge="1" parent="1" source="f2" target="b2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fe6" value="onSnapshot rebuild (status + bell badge)" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=block;strokeColor=#22A45D;fontSize=10;fontColor=#1F7A46;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="b2" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="feb" value="applicants list updates live" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=1;endArrow=block;strokeColor=#22A45D;fontSize=10;fontColor=#1F7A46;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="b1" target="f1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

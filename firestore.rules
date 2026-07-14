@@ -1,0 +1,63 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function uid() {
+      return request.auth.uid;
+    }
+
+    function role() {
+      return get(/databases/$(database)/documents/users/$(uid())).data.role;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && role() == 'admin';
+    }
+
+    function orgOwner(orgId) {
+      return get(/databases/$(database)/documents/organizations/$(orgId)).data.ownerUid == uid();
+    }
+
+    match /users/{userId} {
+      allow read: if isSignedIn() && (uid() == userId || isAdmin());
+      allow create: if isSignedIn() && uid() == userId;
+      allow update: if isSignedIn() && (uid() == userId || isAdmin());
+      allow delete: if false;
+    }
+
+    match /organizations/{orgId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.ownerUid == uid()
+        && request.resource.data.verificationStatus == 'pending';
+      allow update: if isSignedIn() && (resource.data.ownerUid == uid() || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    match /opportunities/{oppId} {
+      function onlyCountChanged() {
+        return request.resource.data.diff(resource.data)
+          .affectedKeys().hasOnly(['applicantCount']);
+      }
+
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && request.resource.data.postedBy == uid();
+      allow update: if isSignedIn()
+        && (resource.data.postedBy == uid() || isAdmin() || onlyCountChanged());
+      allow delete: if isSignedIn() && (resource.data.postedBy == uid() || isAdmin());
+    }
+
+    match /applications/{appId} {
+      allow read: if isSignedIn()
+        && (resource.data.studentUid == uid() || orgOwner(resource.data.orgId) || isAdmin());
+      allow create: if isSignedIn() && request.resource.data.studentUid == uid();
+      allow update: if isSignedIn() && (orgOwner(resource.data.orgId) || isAdmin());
+      allow delete: if isSignedIn() && resource.data.studentUid == uid();
+    }
+  }
+}
